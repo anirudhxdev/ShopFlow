@@ -1,8 +1,7 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link  } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Home from "./pages/home";
 import Products from "./pages/products";
-import { Link } from "react-router-dom";
 
 function App() {
   const [message, setMessage] = useState("");
