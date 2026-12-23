@@ -1,7 +1,8 @@
-import { BrowserRouter, Routes, Route, Link  } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Home from "./pages/home";
 import Products from "./pages/products";
+import MainLayout from "./layouts/MainLayout";
 
 function App() {
   const [message, setMessage] = useState("");
@@ -20,16 +21,13 @@ function App() {
   return (
     <BrowserRouter>
       <div>
-        <h1>ShopFlow</h1>
         <p>{message}</p>
       </div>
-      <nav>
-        <Link to="/">Home</Link>
-        <Link to="/products">Products</Link>
-      </nav>
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/products" element={<Products />} />
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/products" element={<Products />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
